@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakerz Bites Footer</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Mobile & Tablet Responsive Overrides -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Tablet View (2 Columns) */
+    @media (max-width: 992px) {
+      .footer-container {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px !important;
+        padding: 36px 24px !important;
+      }
+    }
+
+    /* Mobile View (1 Column & Touch-Friendly Layout) */
+    @media (max-width: 600px) {
+      .bakerz-footer {
+        text-align: center;
+      }
+
+      .footer-container {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 26px !important;
+        padding: 32px 18px 24px !important;
+      }
+
+      .footer-col {
+        width: 100% !important;
+      }
+
+      .footer-col h3 {
+        font-size: 1.15rem !important;
+        margin-bottom: 10px !important;
+      }
+
+      .footer-col p {
+        font-size: 0.9rem !important;
+        line-height: 1.6 !important;
+      }
+
+      /* Quick Links Center & Touch Padding */
+      .quick-links {
+        padding: 0 !important;
+        list-style: none !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .quick-links li a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        font-size: 0.92rem !important;
+      }
+
+      /* Newsletter Form Mobile Stack */
+      .newsletter-form .input-group {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+      }
+
+      .newsletter-form input[type="email"] {
+        width: 100% !important;
+        padding: 12px 14px !important;
+        font-size: 0.95rem !important;
+        border-radius: 8px !important;
+      }
+
+      .newsletter-form button {
+        width: 100% !important;
+        padding: 12px !important;
+        font-size: 0.95rem !important;
+        border-radius: 8px !important;
+        cursor: pointer;
+      }
+
+      /* Social Links Centered */
+      .social-links {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 14px !important;
+        margin-top: 10px;
+      }
+
+      .social-btn {
+        width: 42px !important;
+        height: 42px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 1rem !important;
+      }
+
+      /* Footer Bottom Copyright */
+      .footer-bottom {
+        padding: 16px 14px !important;
+        font-size: 0.85rem !important;
+        line-height: 1.5;
+      }
+
+      /* Modals Mobile Screen Fit */
+      .modal-overlay {
+        padding: 14px !important;
+      }
+
+      .modal-box {
+        width: 94% !important;
+        max-width: 400px !important;
+        max-height: 85vh !important;
+        overflow-y: auto !important;
+        padding: 22px 18px !important;
+        border-radius: 14px !important;
+        text-align: left;
+      }
+
+      .modal-box h3 {
+        font-size: 1.2rem !important;
+        padding-right: 24px;
+      }
+
+      .modal-details p {
+        font-size: 0.9rem !important;
+        line-height: 1.5 !important;
+      }
+
+      .close-btn {
+        top: 10px !important;
+        right: 14px !important;
+        font-size: 26px !important;
+        padding: 4px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <footer class="bakerz-footer">
+    <div class="footer-container">
+      
+      <div class="footer-col">
+        <h3>About Bakerz Bites</h3>
+        <p>
+          At our bakery, Bakerz Bites, you will find delicious savoury items, every kind of cake, and freshly baked cookies.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="quick-links">
+          <li><a href="#" onclick="openModal('contactModal'); return false;"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          <li><a href="#" onclick="openModal('faqModal'); return false;"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="#" onclick="openModal('privacyModal'); return false;"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Newsletter</h3>
+        <p>Subscribe to get updates on new flavours and special discounts:</p>
+        <form class="newsletter-form" onsubmit="alert('Thank you for subscribing to Bakerz Bites!'); return false;">
+          <div class="input-group">
+            <input type="email" placeholder="Enter your email..." required>
+            <button type="submit">Subscribe</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="footer-col">
+        <h3>Follow Us</h3>
+        <p>Follow us to see our daily fresh baking stories:</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank" class="social-btn" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://twitter.com" target="_blank" class="social-btn" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 <span>Bakerz Bites</span>. All Rights Reserved.</p>
+    </div>
+  </footer>
+  
+
+  <div id="contactModal" class="modal-overlay" onclick="closeOutside(event, 'contactModal')">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal('contactModal')">&times;</span>
+      <h3>Contact Us</h3>
+      <p>Have a question or want to order a custom cake? Reach out to us!</p>
+      <div class="modal-details">
+        <p><i class="fas fa-phone"></i> <strong>Phone:</strong> +92 300 1234567</p>
+        <p><i class="fas fa-envelope"></i> <strong>Email:</strong> info@bakerzbites.com</p>
+        <p><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> Main Bakery Street, Karachi</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="faqModal" class="modal-overlay" onclick="closeOutside(event, 'faqModal')">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal('faqModal')">&times;</span>
+      <h3>Frequently Asked Questions</h3>
+      <div class="modal-details">
+        <p><strong>Q: Do you make custom cakes?</strong><br>Yes! We bake customized cakes for birthdays, weddings, and all special occasions.</p>
+        <p><strong>Q: Are your savouries and cookies baked fresh daily?</strong><br>100%! Everything at Bakerz Bites is baked fresh every single morning.</p>
+        <p><strong>Q: Do you offer home delivery?</strong><br>Yes, we deliver fresh orders right to your doorstep.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal-overlay" onclick="closeOutside(event, 'privacyModal')">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal('privacyModal')">&times;</span>
+      <h3>Privacy Policy</h3>
+      <div class="modal-details">
+        <p>At <strong>Bakerz Bites</strong>, we respect your privacy. Your email address and personal details shared with us for orders or newsletter subscriptions are kept strictly confidential and are never shared with third parties.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'flex';
+    }
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+    function closeOutside(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+  </script>
+
+</body>
+</html>

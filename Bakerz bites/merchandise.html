@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakerz Bites - Exclusive Merchandise</title>
+  
+  <!-- Google Font (Poppins) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style2.css">
+
+  <!-- Proper Button, Modal & Mobile Responsive Styling -->
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .card-img {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .zoom-overlay {
+      pointer-events: none;
+    }
+
+    /* Add to Cart Button Proper Styling & Clickability */
+    .add-cart-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #5c3a21;
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 25px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.15s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    .add-cart-btn:hover {
+      background: #d96b83;
+      transform: translateY(-2px);
+    }
+
+    .add-cart-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Floating Cart Button */
+    .floating-cart-btn {
+      cursor: pointer;
+      z-index: 999;
+    }
+
+    /* Pop-up Modals */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 650px;
+      width: 100%;
+      position: relative;
+      display: flex;
+      gap: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .cart-content {
+      flex-direction: column;
+      max-width: 460px;
+    }
+
+    .close-x {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      color: #444;
+      z-index: 15;
+    }
+
+    .cart-items-list {
+      max-height: 280px;
+      overflow-y: auto;
+      margin: 10px 0;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      gap: 10px;
+    }
+
+    .remove-item {
+      background: #ff4d4d;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      margin-left: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cart-total-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      padding: 12px 0;
+      border-top: 2px solid #f0e6e0;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 12px;
+      background: #5c3a21;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .checkout-btn:hover {
+      background: #d96b83;
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #4a2c18;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      align-items: center;
+      gap: 8px;
+      z-index: 10000;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Tablet Responsive */
+    @media (max-width: 992px) {
+      .merch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+        padding: 16px !important;
+      }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 600px) {
+      .merch-banner {
+        padding: 36px 16px 28px !important;
+        text-align: center;
+      }
+
+      .merch-banner h1 {
+        font-size: 1.65rem !important;
+        line-height: 1.3;
+      }
+
+      .merch-banner p {
+        font-size: 0.9rem !important;
+        line-height: 1.5;
+      }
+
+      .merch-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+        padding: 14px !important;
+      }
+
+      .card-img img {
+        height: 240px !important;
+        width: 100%;
+        object-fit: cover;
+      }
+
+      .card-body {
+        padding: 14px !important;
+      }
+
+      .card-body h3 {
+        font-size: 1.1rem !important;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .add-cart-btn {
+        padding: 10px 16px !important;
+        font-size: 0.88rem !important;
+      }
+
+      .floating-cart-btn {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 18px !important;
+        right: 16px !important;
+        padding: 12px 18px !important;
+        font-size: 0.95rem !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      }
+
+      .modal-content {
+        width: 92% !important;
+        max-width: 420px !important;
+        max-height: 88vh;
+        overflow-y: auto;
+        flex-direction: column !important;
+        padding: 16px !important;
+      }
+
+      .modal-img-box {
+        width: 100% !important;
+      }
+
+      .modal-img-box img {
+        width: 100% !important;
+        max-height: 260px !important;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+
+      .modal-text-box {
+        width: 100% !important;
+        padding: 12px 0 0 0 !important;
+      }
+
+      .modal-bottom-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 10px;
+      }
+
+      .modal-bottom-bar .add-cart-btn {
+        width: 100%;
+      }
+
+      .toast-msg {
+        width: 90% !important;
+        bottom: 78px !important;
+        font-size: 0.88rem !important;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Cart Button -->
+  <button type="button" id="openCartBtn" class="floating-cart-btn">
+    <i class="fas fa-shopping-cart"></i>
+    <span>Cart</span>
+    <span id="cartCount" class="cart-badge">0</span>
+  </button>
+
+  <!-- Banner -->
+  <header class="merch-banner">
+    <div class="banner-content">
+      <span class="banner-pill"><i class="fas fa-crown"></i> Bakerz Bites Official Merch</span>
+      <h1>Bakerz Bites <span>Merchandise Collection</span></h1>
+      <p>
+        Bring the warmth of Bakerz Bites into your kitchen and everyday style! Discover our custom-designed ceramic mugs, eco-friendly tote bags, frosted glasses, retro eyewear, wooden serving trays, baking aprons, whisks, and spatulas.
+      </p>
+    </div>
+  </header>
+
+  <!-- ================= 8 MERCHANDISE CARDS SECTION ================= -->
+  <section id="merchCollection" class="merch-section">
+    <div class="merch-grid">
+      
+      <!-- Card 1: Mug -->
+      <div class="merch-card" data-title="Signature Ceramic Mug" data-desc="Start your morning coffee with our cozy pink & brown branded ceramic mug." data-price-text="Rs. 1,200" data-price="1200">
+        <div class="card-img">
+          <img src="c:\Users\AL-KAREEM ENTERPRISE\Downloads\Gemini_Generated_Image_7se1ug7se1ug7se1 (1).jpg" alt="Signature Ceramic Mug">
+          <span class="badge"><i class="fas fa-fire"></i> Bestseller</span>
+          <div class="zoom-overlay"><i class="fas fa-expand"></i> Click to Open</div>
+        </div>
+        <div class="card-body">
+          <h3>Signature Ceramic Mug</h3>
+          <p>Start your morning coffee with our cozy pink & brown branded mug.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 1,200</span>
+            <button type="button" class="add-cart-btn">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Tote Bag -->
+      <div class="merch-card" data-title="Canvas Tote Bag" data-desc="Eco-friendly heavy cotton tote bag designed for your daily bakery runs." data-price-text="Rs. 1,500" data-price="1500">
+        <div class="card-img">
+          <img src="c:\Users\AL-KAREEM ENTERPRISE\Downloads\Gemini_Generated_Image_dgudpwdgudpwdgud.jpg" alt="Canvas Tote Bag">
+          <div class="zoom-overlay"><i class="fas fa-expand"></i> Click to Open</div>
+        </div>
+        <div class="card-body">
+          <h3>Canvas Tote Bag</h3>
+          <p>Eco-friendly heavy cotton tote bag for your daily bakery runs.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 1,500</span>
+            <button type="button" class="add-cart-btn">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Glass -->
+      <div class="merch-card" data-title="Frosted Iced Glass" data-desc="Clear aesthetic glass tumbler perfect for iced lattes, cold coffee, and shakes." data-price-text="Rs. 1,100" data-price="1100">
+        <div class="card-img">
+          <img src="c:\Users\AL-KAREEM ENTERPRISE\Downloads\Gemini_Generated_Image_v71iipv71iipv71i.jpg" alt="Frosted Iced Glass">
+          <div class="zoom-overlay"><i class="fas fa-expand"></i> Click to Open</div>
+        </div>
+        <div class="card-body">
+          <h3>Frosted Iced Glass</h3>
+          <p>Clear aesthetic glass tumbler perfect for iced lattes and shakes.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 1,100</span>
+            <button type="button" class="add-cart-btn">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Retro Glasses -->
+      <div class="merch-card" data-title="Bakerz Retro Glasses" data-desc="Stylish cocoa-tinted retro sunglasses with subtle Bakerz Bites temple logo." data-price-text="Rs. 2,200" data-price="2200">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80" alt="Bakerz Retro Glasses">
+          <span class="badge"><i class="fas fa-star"></i> Limited</span>
+          <div class="zoom-overlay"><i class="fas fa-expand"></i> Click to Open</div>
+        </div>
+        <div class="card-body">
+          <h3>Bakerz Retro Glasses</h3>
+          <p>Stylish cocoa-tinted frames with subtle Bakerz Bites temple logo.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 2,200</span>
+            <button type="button" class="add-cart-btn">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Trays -->
+      <div class="merch-card" data-title="Artisan Serving Tray" data-desc="Rich walnut-brown wooden serving tray ideal for cakes, cookies, and pastries." data-price-text="Rs. 2,800" data-price="2800">
+        <div class="card-img">
+          <img src="c:\Users\AL-KAREEM ENTERPRISE\Downloads\Amazon_it_ _ Tutte le categorie.jpg" alt="Artisan Serving Tray">
+          <div class="zoom-overlay"><i class="fas fa-expand"></i> Click to Open</div>
+        </div>
+        <div class="card-body">
+          <h3>Artisan Serving Tray</h3>
+          <p>Rich walnut-brown wooden tray ideal for serving cakes and pastries.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 2,800</span>
+            <button type="button" class="add-cart-btn">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Apron -->
+      <div class="merch-card" data-title="Chefs Baking Apron" data-desc="Durable heavy cotton apron in pastel pink with chocolate brown adjustable straps." data-price-text="Rs. 1,800" data-price="1800">
+        <div class="card-img">
+          <img src="c:\Users\AL-KAREEM ENTERPRISE\Downloads\Gemini_Generated_Image_b7r0bpb7r0bpb7r0.jpg" alt="Chef's Baking Apron">
+          <span class="badge"><i class="fas fa-heart"></i> Popular</span>
+          <div class="zoom-overlay"><i class="fas fa-expand"></i> Click to Open</div>
+        </div>
+        <div class="card-body">
+          <h3>Chef's Baking Apron</h3>
+          <p>Durable cotton apron in pastel pink with chocolate brown straps.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 1,800</span>
+            <button type="button" class="add-cart-btn">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7: Whisk -->
+      <div class="merch-card" data-title="Pro Balloon Whisk" data-desc="Stainless steel balloon whisk with an ergonomic brown grip for smooth cake batter." data-price-text="Rs. 850" data-price="850">
+        <div class="card-img">
+          <img src="c:\Users\AL-KAREEM ENTERPRISE\Downloads\Dexam 30Cm Stainless Steel Whisk  _ Glasette.jpg" alt="Pro Balloon Whisk">
+          <div class="zoom-overlay"><i class="fas fa-expand"></i> Click to Open</div>
+        </div>
+        <div class="card-body">
+          <h3>Pro Balloon Whisk</h3>
+          <p>Stainless steel whisk with an ergonomic brown grip for smooth batter.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 850</span>
+            <button type="button" class="add-cart-btn">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8: Spatula -->
+      <div class="merch-card" data-title="Silicone Frosting Spatula" data-desc="Heat-resistant pink silicone frosting spatula with a sturdy wooden handle." data-price-text="Rs. 750" data-price="750">
+        <div class="card-img">
+          <img src="c:\Users\AL-KAREEM ENTERPRISE\Downloads\Gemini_Generated_Image_7f7l6x7f7l6x7f7l.jpg" alt="Silicone Frosting Spatula">
+          <div class="zoom-overlay"><i class="fas fa-expand"></i> Click to Open</div>
+        </div>
+        <div class="card-body">
+          <h3>Silicone Frosting Spatula</h3>
+          <p>Heat-resistant pink silicone spatula with a sturdy wooden handle.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 750</span>
+            <button type="button" class="add-cart-btn">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 1. CARD / PICTURE POP-UP MODAL ================= -->
+  <div id="cardModal" class="modal-bg">
+    <div class="modal-content">
+      <button type="button" id="closePopupBtn" class="close-x">&times;</button>
+      <div class="modal-img-box">
+        <img id="popupImg" src="" alt="Preview">
+      </div>
+      <div class="modal-text-box">
+        <h3 id="popupTitle"></h3>
+        <p id="popupDesc"></p>
+        <div class="modal-bottom-bar">
+          <span id="popupPrice" class="price"></span>
+          <button type="button" id="popupAddBtn" class="add-cart-btn">
+            <i class="fas fa-cart-plus"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2. CART POP-UP MODAL ================= -->
+  <div id="cartModal" class="modal-bg">
+    <div class="modal-content cart-content">
+      <button type="button" id="closeCartBtn" class="close-x">&times;</button>
+      <h3><i class="fas fa-shopping-bag"></i> Your Bakerz Bites Cart</h3>
+      <div id="cartItemsList" class="cart-items-list">
+        <p>Your cart is currently empty.</p>
+      </div>
+      <div class="cart-total-bar">
+        <span>Total Amount:</span>
+        <strong id="cartTotal">Rs. 0</strong>
+      </div>
+      <button type="button" id="checkoutBtn" class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-msg"></div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      let cart = [];
+      let currentPopupItem = null;
+      let toastTimer = null;
+
+      const cardModal = document.getElementById("cardModal");
+      const cartModal = document.getElementById("cartModal");
+      const cartCountEl = document.getElementById("cartCount");
+      const toastEl = document.getElementById("toast");
+
+      // 1. Har Card ke "Add to Cart" button par clean click listener
+      document.querySelectorAll(".merch-card .add-cart-btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const card = this.closest(".merch-card");
+          const title = card.getAttribute("data-title");
+          const price = Number(card.getAttribute("data-price"));
+          addToCart(title, price);
+        });
+      });
+
+      // 2. Har Card ki Picture par click karne se wahi picture pop-up mein kholna
+      document.querySelectorAll(".merch-card .card-img").forEach(function (imgBox) {
+        imgBox.addEventListener("click", function () {
+          const card = this.closest(".merch-card");
+          const title = card.getAttribute("data-title");
+          const desc = card.getAttribute("data-desc");
+          const priceText = card.getAttribute("data-price-text");
+          const price = Number(card.getAttribute("data-price"));
+          const imgUrl = card.querySelector(".card-img img").src;
+
+          currentPopupItem = { title: title, price: price };
+
+          document.getElementById("popupImg").src = imgUrl;
+          document.getElementById("popupTitle").innerText = title;
+          document.getElementById("popupDesc").innerText = desc;
+          document.getElementById("popupPrice").innerText = priceText;
+
+          cardModal.style.display = "flex";
+        });
+      });
+
+      // 3. Pop-up modal ke andar wala "Add to Cart" button
+      document.getElementById("popupAddBtn").addEventListener("click", function () {
+        if (currentPopupItem) {
+          addToCart(currentPopupItem.title, currentPopupItem.price);
+          cardModal.style.display = "none";
+        }
+      });
+
+      // Close Picture Pop-up
+      document.getElementById("closePopupBtn").addEventListener("click", function () {
+        cardModal.style.display = "none";
+      });
+      cardModal.addEventListener("click", function (e) {
+        if (e.target === cardModal) cardModal.style.display = "none";
+      });
+
+      // Open & Close Cart Modal
+      document.getElementById("openCartBtn").addEventListener("click", function () {
+        updateCartUI();
+        cartModal.style.display = "flex";
+      });
+
+      document.getElementById("closeCartBtn").addEventListener("click", function () {
+        cartModal.style.display = "none";
+      });
+      cartModal.addEventListener("click", function (e) {
+        if (e.target === cartModal) cartModal.style.display = "none";
+      });
+
+      // Add Item to Cart Function
+      function addToCart(name, price) {
+        cart.push({ name: name, price: price });
+        cartCountEl.innerText = cart.length;
+        updateCartUI();
+
+        toastEl.innerHTML = `<i class="fas fa-check-circle"></i> <strong>${name}</strong> added to cart!`;
+        toastEl.style.display = "flex";
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.style.display = "none";
+        }, 2500);
+      }
+
+      // Update Cart UI
+      function updateCartUI() {
+        const list = document.getElementById("cartItemsList");
+        const totalEl = document.getElementById("cartTotal");
+
+        if (cart.length === 0) {
+          list.innerHTML = `<p>Your cart is currently empty.</p>`;
+          totalEl.innerText = "Rs. 0";
+          return;
+        }
+
+        let html = "";
+        let total = 0;
+
+        cart.forEach(function (item, index) {
+          total += item.price;
+          html += `
+            <div class="cart-item-row">
+              <span>${item.name}</span>
+              <div>
+                <strong>Rs. ${item.price.toLocaleString()}</strong>
+                <button type="button" class="remove-item" data-index="${index}">&times;</button>
+              </div>
+            </div>
+          `;
+        });
+
+        list.innerHTML = html;
+        totalEl.innerText = "Rs. " + total.toLocaleString();
+
+        // Remove item button listener
+        list.querySelectorAll(".remove-item").forEach(function (delBtn) {
+          delBtn.addEventListener("click", function () {
+            const idx = Number(this.getAttribute("data-index"));
+            cart.splice(idx, 1);
+            cartCountEl.innerText = cart.length;
+            updateCartUI();
+          });
+        });
+      }
+
+      // Checkout Button
+      document.getElementById("checkoutBtn").addEventListener("click", function () {
+        if (cart.length === 0) {
+          alert("Please add at least one item to your cart first!");
+          return;
+        }
+        alert("Thank you for shopping at Bakerz Bites! Your order has been placed.");
+        cart = [];
+        cartCountEl.innerText = "0";
+        updateCartUI();
+        cartModal.style.display = "none";
+      });
+    });
+  </script>
+
+</body>
+</html>
